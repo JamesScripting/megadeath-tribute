@@ -1,0 +1,14 @@
+# Local test / browser profile artifacts
+.ff-*
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / tooling
+.vscode/
+.idea/
+*.swp
+*~

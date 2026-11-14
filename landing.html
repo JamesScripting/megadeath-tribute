@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megadeth — Thrash Metal Tribute</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+
+    if (!sessionStorage.getItem("authUser") && !localStorage.getItem("authUser")) {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="landing-page">
+  <header class="site-header">
+    <div class="site-nav">
+      <a class="brand" href="landing.html">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">Megadeth</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#videos">Videos</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#arsenal">Albums</a>
+        <a href="#story">Story</a>
+        <a href="history.html">History</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-chip">Signed in: <strong data-username>admin</strong></span>
+
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </button>
+
+        <button class="btn-ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing">
+    <section class="hero">
+      <span class="eyebrow">Thrash Metal · Los Angeles · Est. 1983</span>
+      <h1>Mega<span class="accent">Deth</span></h1>
+      <p class="hero-tag">Rust. Rage. Retribution.</p>
+      <p class="lead">
+        Precision-built thrash from Dave Mustaine and a rotating cast of heavyweights. For over four
+        decades Megadeth have paired surgical guitar work with a cold, cynical view of war, power,
+        and the machinery behind it.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#videos">Watch official videos</a>
+        <a class="btn btn-outline" href="#gallery">Live photos</a>
+      </div>
+      <ul class="hero-stats">
+        <li>
+          <strong>1983</strong>
+          <span>Formed in Los Angeles</span>
+        </li>
+        <li>
+          <strong>17</strong>
+          <span>Studio albums</span>
+        </li>
+        <li>
+          <strong>Big Four</strong>
+          <span>Thrash metal royalty</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="videos">
+      <div class="section-head">
+        <span class="eyebrow">01 // Watch</span>
+        <h2 class="section-title">Classic videos</h2>
+        <p class="section-lead">
+          Classic Megadeth music videos streamed from the Internet Archive — no account or sign-in
+          required. Pick a thumbnail or use the arrows to load a video, then press play.
+        </p>
+      </div>
+
+      <div class="video-carousel" data-video-carousel>
+        <div class="video-stage">
+          <video
+            class="video-player"
+            data-video-player
+            controls
+            preload="metadata"
+            playsinline
+            poster="media/video-1.jpg"
+            aria-label="Megadeth video player"
+          ></video>
+
+          <p class="video-error" data-video-error hidden>
+            This video could not be loaded.
+            <a data-video-error-link href="https://archive.org/details/MEGADETH_Symphony_Of_Destruction_1992" target="_blank" rel="noopener noreferrer">Open it on the Internet Archive ↗</a>
+          </p>
+
+          <div class="video-info">
+            <div class="video-copy">
+              <h3 data-video-title>Symphony of Destruction</h3>
+              <p data-video-desc>Countdown to Extinction · 1992</p>
+              <a
+                class="video-link"
+                data-video-link
+                href="https://archive.org/details/MEGADETH_Symphony_Of_Destruction_1992"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Source on Internet Archive ↗</a>
+            </div>
+            <div class="video-nav">
+              <button class="round-btn" type="button" data-video-prev aria-label="Previous video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <span class="video-count" data-video-count>01 / 04</span>
+              <button class="round-btn" type="button" data-video-next aria-label="Next video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-thumbs" role="group" aria-label="Select a video">
+          <button class="video-thumb is-active" type="button" data-video-index="0" aria-pressed="true">
+            <img src="media/video-1.jpg" alt="Symphony of Destruction video thumbnail" loading="lazy" />
+            <span class="thumb-label">Symphony of Destruction</span>
+          </button>
+          <button class="video-thumb" type="button" data-video-index="1" aria-pressed="false">
+            <img src="media/video-2.jpg" alt="Peace Sells video thumbnail" loading="lazy" />
+            <span class="thumb-label">Peace Sells</span>
+          </button>
+          <button class="video-thumb" type="button" data-video-index="2" aria-pressed="false">
+            <img src="media/video-3.jpg" alt="Wake Up Dead video thumbnail" loading="lazy" />
+            <span class="thumb-label">Wake Up Dead</span>
+          </button>
+          <button class="video-thumb" type="button" data-video-index="3" aria-pressed="false">
+            <img src="media/video-4.jpg" alt="Sweating Bullets live video thumbnail" loading="lazy" />
+            <span class="thumb-label">Sweating Bullets</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <span class="eyebrow">02 // Gallery</span>
+        <h2 class="section-title">Live wreckage</h2>
+        <p class="section-lead">
+          Five frames from the road, from Brixton and Norway to Download and Bucharest. The slideshow
+          advances on its own, pauses on hover, and responds to arrows, dots, swipe, and keyboard
+          keys.
+        </p>
+      </div>
+
+      <div
+        class="slideshow"
+        data-slideshow
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Megadeth live photo slideshow"
+      >
+        <div class="slides-track" data-slides-track>
+          <figure class="slide">
+            <img src="media/photo-1.jpg" alt="Megadeth performing live at The O2 in London" />
+            <figcaption class="slide-caption">
+              <h3>The O2, London</h3>
+              <p>
+                2018 · Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live_at_The_O2_2018-06-16.jpg" target="_blank" rel="noopener noreferrer">Kreepin Deth</a>
+                ·
+                <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="slide">
+            <img src="media/photo-2.jpg" alt="Megadeth performing at Norway Rock in 2010" />
+            <figcaption class="slide-caption">
+              <h3>Norway Rock, 2010</h3>
+              <p>
+                Kvinesdal · Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live-Norway_Rock_2010.jpg" target="_blank" rel="noopener noreferrer">Dark Apostrophe</a>
+                ·
+                <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="slide">
+            <img src="media/photo-3.jpg" alt="Megadeth performing live at Brixton Academy" />
+            <figcaption class="slide-caption">
+              <h3>Brixton Academy, London</h3>
+              <p>
+                Live in London · Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live_at_Brixton_Academy.JPG" target="_blank" rel="noopener noreferrer">Kreepin Deth</a>
+                ·
+                <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="slide">
+            <img src="media/photo-4.jpg" alt="Megadeth performing at Download Festival 2022" />
+            <figcaption class="slide-caption">
+              <h3>Download Festival, 2022</h3>
+              <p>
+                Donington Park · Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Megadeth_live_at_download_festival_2022.jpg" target="_blank" rel="noopener noreferrer">Doomed Shadow</a>
+                ·
+                <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="slide">
+            <img src="media/photo-5.jpg" alt="Megadeth performing at OST Fest in Bucharest" />
+            <figcaption class="slide-caption">
+              <h3>OST Fest, Bucharest</h3>
+              <p>
+                2012 · Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Megadeth_live_in_Bucharest,_Romania_at_OST_Fest_(June,_2012).jpg" target="_blank" rel="noopener noreferrer">Rosenborg BK Fan</a>
+                ·
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <span class="slide-counter" data-slide-counter>01 / 05</span>
+
+        <button class="slide-arrow slide-arrow--prev" type="button" data-slide-prev aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button class="slide-arrow slide-arrow--next" type="button" data-slide-next aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="slideshow-footer">
+        <p class="slides-hint">Use the arrows, dots, or keyboard keys to browse. Photos: Wikimedia Commons.</p>
+        <div class="slides-dots" data-slides-dots aria-label="Choose a slide"></div>
+      </div>
+    </section>
+
+    <section class="section" id="arsenal">
+      <div class="section-head">
+        <span class="eyebrow">03 // Arsenal</span>
+        <h2 class="section-title">Essential records</h2>
+        <p class="section-lead">
+          Three albums that shaped Megadeth's sound and pushed thrash metal into new territory.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="card-year">1986</span>
+          <span class="card-index">01 // Album</span>
+          <h3>Peace Sells... but Who's Buying?</h3>
+          <p>
+            The major-label breakthrough that put Megadeth on MTV and turned the title track into an
+            anthem for a generation of metal fans.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-year">1990</span>
+          <span class="card-index">02 // Album</span>
+          <h3>Rust in Peace</h3>
+          <p>
+            A precision-engineered thrash landmark, powered by the Mustaine–Friedman guitar attack
+            and the Menza–Ellefson rhythm section.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-year">1992</span>
+          <span class="card-index">03 // Album</span>
+          <h3>Countdown to Extinction</h3>
+          <p>
+            The commercial peak: tighter songs, bigger hooks, and a Grammy nomination that carried
+            thrash into the mainstream.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="article" id="story">
+      <span class="eyebrow">04 // History</span>
+      <h2>Four decades of precision aggression</h2>
+      <p>
+        Megadeth formed in Los Angeles in 1983, after <strong>Dave Mustaine</strong> left Metallica.
+        With bassist David Ellefson, Mustaine built a band around technical precision, complex
+        arrangements, and a sharp, cynical view of power and war.
+      </p>
+      <p>
+        The classic run — <strong>Peace Sells... but Who's Buying?</strong> (1986),
+        <strong>Rust in Peace</strong> (1990), and <strong>Countdown to Extinction</strong> (1992) —
+        established Megadeth as one of the Big Four of thrash metal alongside Metallica, Slayer, and
+        Anthrax.
+      </p>
+      <blockquote>Precision aggression since 1983.</blockquote>
+      <p>
+        Through lineup changes, a 2002 breakup, and a 2004 reunion, Mustaine has kept the machine
+        moving. Megadeth won their first Grammy in 2017 for "Dystopia", and
+        <strong>The Sick, the Dying... and the Dead!</strong> arrived in 2022 — the band's sixteenth
+        studio album. Their seventeenth and final record, <strong>Megadeth</strong>, landed at No. 1
+        in January 2026 and closed the catalogue with "The Last Note".
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-outline" href="history.html">Travel the full timeline</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="landing.html">
+          <span class="brand-mark">M</span>
+          <span class="brand-text">Megadeth</span>
+        </a>
+        <p>
+          An unofficial fan-made tribute page. Not affiliated with Megadeth, its members, or its
+          labels. Built with plain HTML, CSS, and JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Photo credits</h4>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live_at_The_O2_2018-06-16.jpg" target="_blank" rel="noopener noreferrer">The O2, 2018</a> — Kreepin Deth · CC BY-SA 4.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live-Norway_Rock_2010.jpg" target="_blank" rel="noopener noreferrer">Norway Rock, 2010</a> — Dark Apostrophe · CC BY 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Megadeth_Live_at_Brixton_Academy.JPG" target="_blank" rel="noopener noreferrer">Brixton Academy</a> — Kreepin Deth · CC BY 3.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Megadeth_live_at_download_festival_2022.jpg" target="_blank" rel="noopener noreferrer">Download, 2022</a> — Doomed Shadow · CC BY 4.0</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Megadeth_live_in_Bucharest,_Romania_at_OST_Fest_(June,_2012).jpg" target="_blank" rel="noopener noreferrer">OST Fest, 2012</a> — Rosenborg BK Fan · CC0</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Videos</h4>
+        <p>
+          Classic Megadeth music videos are streamed from the Internet Archive. All video rights
+          belong to Megadeth and their respective rights holders; the uploads are community archives
+          and are not affiliated with the band.
+        </p>
+        <p>
+          <a href="https://archive.org/search?query=megadeth" target="_blank" rel="noopener noreferrer">Megadeth on the Internet Archive ↗</a>
+        </p>
+        <p>
+          <a href="history.html">Song-by-song timeline ↗</a> — from “Mechanix” to “The Last Note”.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 · Unofficial tribute project</span>
+      <span>Photos and poster frames resized for web · Full credits in media/CREDITS.md</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

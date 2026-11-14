@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="A time-travel timeline through Megadeth's catalogue, from the first song in the vault to the final note of 2026."
+  />
+  <title>History — A Journey Through Time | Megadeth Tribute</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.classList.add("js");
+
+    if (!sessionStorage.getItem("authUser") && !localStorage.getItem("authUser")) {
+      window.location.replace("index.html?next=history.html");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body class="history-page">
+  <div class="warp-bar" aria-hidden="true"><span data-warp-bar></span></div>
+
+  <div class="space" aria-hidden="true">
+    <div class="space-stars space-stars--far"></div>
+    <div class="space-stars space-stars--near"></div>
+    <div class="space-glow"></div>
+    <div class="space-grid"></div>
+  </div>
+
+  <header class="site-header chrono-header">
+    <div class="site-nav">
+      <a class="brand" href="landing.html">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">Megadeth</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Sections">
+        <a href="landing.html">Landing</a>
+        <a href="landing.html#videos">Videos</a>
+        <a href="landing.html#gallery">Gallery</a>
+        <a href="landing.html#arsenal">Albums</a>
+        <a class="is-current" href="history.html" aria-current="page">History</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-chip">Signed in: <strong data-username>admin</strong></span>
+
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </button>
+
+        <button class="btn-ghost" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chrono-hero" aria-labelledby="chrono-title">
+      <div class="chrono-hero__copy">
+        <p class="chrono-kicker">
+          <span class="chrono-pulse" aria-hidden="true"></span>
+          Temporal archive · signal acquired
+        </p>
+
+        <h1 id="chrono-title">
+          Journey <span class="chrono-outline">Through</span><br />
+          <span class="chrono-accent">Time</span>
+        </h1>
+
+        <p class="chrono-lead">
+          Eighteen stops. Forty-three years. One catalogue. Follow the signal from the first
+          song in the vault to the final note of 2026 — album by album, wound by wound.
+        </p>
+
+        <ul class="chrono-stats">
+          <li>
+            <strong>18</strong>
+            <span>Waypoints</span>
+          </li>
+          <li>
+            <strong>43</strong>
+            <span>Years in transit</span>
+          </li>
+          <li>
+            <strong>17</strong>
+            <span>Studio albums</span>
+          </li>
+        </ul>
+
+        <div class="chrono-actions">
+          <a class="btn btn-primary" href="#stop-1983">Initiate descent</a>
+          <a class="btn btn-outline" href="landing.html#videos">Play the classics</a>
+        </div>
+      </div>
+
+      <div class="chrono-portal" aria-hidden="true">
+        <div class="portal-ring portal-ring--outer"></div>
+        <div class="portal-ring portal-ring--mid"></div>
+        <div class="portal-ring portal-ring--inner"></div>
+        <div class="portal-core">
+          <span class="portal-year">1983</span>
+          <span class="portal-line"></span>
+          <span class="portal-year">2026</span>
+        </div>
+        <span class="portal-tag portal-tag--a">FIRST RIFF</span>
+        <span class="portal-tag portal-tag--b">LAST NOTE</span>
+        <span class="portal-tag portal-tag--c">17 ALBUMS</span>
+      </div>
+
+      <a class="scroll-cue" href="#stop-1983">
+        <span>Scroll to travel</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </a>
+    </section>
+
+    <nav class="era-jump" aria-label="Jump to a year">
+      <div class="era-jump__inner">
+        <span class="era-jump__label">Navigate</span>
+        <button type="button" data-jump="1983">1983</button>
+        <button type="button" data-jump="1985">1985</button>
+        <button type="button" data-jump="1988">1988</button>
+        <button type="button" data-jump="1990">1990</button>
+        <button type="button" data-jump="1994">1994</button>
+        <button type="button" data-jump="1999">1999</button>
+        <button type="button" data-jump="2004">2004</button>
+        <button type="button" data-jump="2011">2011</button>
+        <button type="button" data-jump="2016">2016</button>
+        <button type="button" data-jump="2022">2022</button>
+        <button type="button" data-jump="2026">2026</button>
+      </div>
+    </nav>
+
+    <div class="timeline-wrap">
+      <div class="timeline" data-timeline>
+        <div class="time-spine" aria-hidden="true">
+          <span class="time-spine__head"></span>
+        </div>
+
+        <article class="time-entry is-left" id="stop-1983" data-year="1983" data-index="1">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1983</span>
+              <span class="time-tag">The first song</span>
+            </div>
+            <p class="time-coord">Chrono // 1983 · Los Angeles</p>
+            <h2>Mechanix</h2>
+            <p class="time-album">Last Rites demo · 1984 <span>//</span> Killing Is My Business... · 1985</p>
+            <p class="time-desc">
+              Before Megadeth had a name, Dave Mustaine had a riff. Written during his Metallica
+              years, “Mechanix” is the earliest song in the Megadeth catalogue — a breathless,
+              snarling sprint that Metallica later slowed into “The Four Horsemen.” Megadeth kept
+              the speed and the spite.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Mechanix" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-1985" data-year="1985" data-index="2">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1985</span>
+              <span class="time-tag">The debut</span>
+            </div>
+            <p class="time-coord">Chrono // 1985.05.17</p>
+            <h2>Killing Is My Business... and Business Is Good!</h2>
+            <p class="time-album">Killing Is My Business... and Business Is Good! · debut album</p>
+            <p class="time-desc">
+              Recorded for $8,000 — and a little more after the first budget vanished — the debut
+              announced Megadeth as a feral, technically vicious force. The title track opens with
+              a warning shot and never lets up.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Killing_Is_My_Business..._and_Business_Is_Good!" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-1986" data-year="1986" data-index="3">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1986</span>
+              <span class="time-tag">The anthem</span>
+            </div>
+            <p class="time-coord">Chrono // 1986.09.25</p>
+            <h2>Peace Sells</h2>
+            <p class="time-album">Peace Sells... but Who's Buying? · major-label debut</p>
+            <p class="time-desc">
+              A sliding bass line, a sneer of a chorus, and a video that put Megadeth on MTV.
+              “Peace Sells” turned the band's cynicism into a crossover anthem and made their
+              Capitol debut a landmark.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Peace_Sells" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-1988" data-year="1988" data-index="4">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1988</span>
+              <span class="time-tag">The wound</span>
+            </div>
+            <p class="time-coord">Chrono // 1988.01.19</p>
+            <h2>In My Darkest Hour</h2>
+            <p class="time-album">So Far, So Good... So What! · third album</p>
+            <p class="time-desc">
+              Written in the wake of Cliff Burton's death, “In My Darkest Hour” is one of
+              Mustaine's most personal songs — a slow-burning grief that erupts into one of the
+              band's most enduring choruses.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/In_My_Darkest_Hour" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-1990" data-year="1990" data-index="5">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1990</span>
+              <span class="time-tag">The epic</span>
+            </div>
+            <p class="time-coord">Chrono // 1990.09.24</p>
+            <h2>Holy Wars... The Punishment Due</h2>
+            <p class="time-album">Rust in Peace · fourth album</p>
+            <p class="time-desc">
+              Two movements, a machine-gun riff, and a lyric about religious conflict in Northern
+              Ireland. The opener of <em>Rust in Peace</em> set a new benchmark for thrash ambition
+              and remains a live centrepiece.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Holy_Wars..._The_Punishment_Due" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-1992" data-year="1992" data-index="6">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1992</span>
+              <span class="time-tag">The hit</span>
+            </div>
+            <p class="time-coord">Chrono // 1992.07.14</p>
+            <h2>Symphony of Destruction</h2>
+            <p class="time-album">Countdown to Extinction · commercial peak</p>
+            <p class="time-desc">
+              The most successful song of Megadeth's career: a clipped, marching riff and a
+              cautionary tale about power. The album that housed it, <em>Countdown to Extinction</em>,
+              took thrash to No. 2 on the Billboard 200 and earned a Grammy nomination for Best
+              Metal Performance.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Symphony_of_Destruction" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-1994" data-year="1994" data-index="7">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1994</span>
+              <span class="time-tag">The farewell</span>
+            </div>
+            <p class="time-coord">Chrono // 1994.11.01</p>
+            <h2>A Tout le Monde</h2>
+            <p class="time-album">Youthanasia · sixth album</p>
+            <p class="time-desc">
+              A French-language chorus wrapped around a meditation on death and goodbye. It became
+              one of Megadeth's signature songs and was re-recorded with Cristina Scabbia in 2007.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/A_Tout_le_Monde" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-1997" data-year="1997" data-index="8">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1997</span>
+              <span class="time-tag">The crossover</span>
+            </div>
+            <p class="time-coord">Chrono // 1997.06.17</p>
+            <h2>Trust</h2>
+            <p class="time-album">Cryptic Writings · seventh album</p>
+            <p class="time-desc">
+              <em>Cryptic Writings</em> sanded the edges without losing the bite. “Trust” became
+              the band's highest-charting single to that point, reaching No. 5 on Billboard's
+              Mainstream Rock chart.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Trust_(Megadeth_song)" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-1999" data-year="1999" data-index="9">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">1999</span>
+              <span class="time-tag">The left turn</span>
+            </div>
+            <p class="time-coord">Chrono // 1999.08.31</p>
+            <h2>Crush 'Em</h2>
+            <p class="time-album">Risk · eighth album</p>
+            <p class="time-desc">
+              <em>Risk</em> walked into the late '90s with drum loops, radio hooks, and a
+              stadium-sized stomp. “Crush 'Em” is Megadeth testing the limits of their own formula
+              — and dividing the fanbase in the process.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Crush_%27Em" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-2001" data-year="2001" data-index="10">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2001</span>
+              <span class="time-tag">The rebuild</span>
+            </div>
+            <p class="time-coord">Chrono // 2001.05.15</p>
+            <h2>Dread and the Fugitive Mind</h2>
+            <p class="time-album">The World Needs a Hero · ninth album</p>
+            <p class="time-desc">
+              A leaner lineup and a harder edge. “Dread and the Fugitive Mind” pairs a serpentine
+              riff with some of Mustaine's most autobiographical writing, and quickly became a live
+              staple.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Dread_and_the_Fugitive_Mind" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-2004" data-year="2004" data-index="11">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2004</span>
+              <span class="time-tag">The return</span>
+            </div>
+            <p class="time-coord">Chrono // 2004.09.14</p>
+            <h2>Die Dead Enough</h2>
+            <p class="time-album">The System Has Failed · tenth album</p>
+            <p class="time-desc">
+              After a two-year breakup and a career-threatening arm injury, Mustaine brought
+              Megadeth back with <em>The System Has Failed</em>. “Die Dead Enough” was the first
+              signal that the machine was still running.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Die_Dead_Enough" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-2007" data-year="2007" data-index="12">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2007</span>
+              <span class="time-tag">The broadside</span>
+            </div>
+            <p class="time-coord">Chrono // 2007.05.15</p>
+            <h2>Washington Is Next!</h2>
+            <p class="time-album">United Abominations · eleventh album</p>
+            <p class="time-desc">
+              <em>United Abominations</em> aimed its fire at politics and war. “Washington Is Next!”
+              is a tightly wound, pointed thrash song — proof that the band's anger had lost none
+              of its aim.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Washington_Is_Next!" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-2009" data-year="2009" data-index="13">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2009</span>
+              <span class="time-tag">The speed</span>
+            </div>
+            <p class="time-coord">Chrono // 2009.09.15</p>
+            <h2>Head Crusher</h2>
+            <p class="time-album">Endgame · twelfth album</p>
+            <p class="time-desc">
+              <em>Endgame</em> opened with “Dialectic Chaos” and then hit “Head Crusher” — a
+              sub-four-minute blast of precision aggression that earned a Grammy nomination and
+              welcomed guitarist Chris Broderick.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Head_Crusher" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-2011" data-year="2011" data-index="14">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2011</span>
+              <span class="time-tag">The groove</span>
+            </div>
+            <p class="time-coord">Chrono // 2011.11.01</p>
+            <h2>Public Enemy No. 1</h2>
+            <p class="time-album">Thirteen · thirteenth album</p>
+            <p class="time-desc">
+              <em>Thirteen</em> celebrated the band's own history while adding a hard-rock swagger.
+              “Public Enemy No. 1” is a mid-tempo, fist-in-the-air anthem with a chorus built for
+              arenas — and another Grammy nomination.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Public_Enemy_No._1_(Megadeth_song)" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-2013" data-year="2013" data-index="15">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2013</span>
+              <span class="time-tag">The riff</span>
+            </div>
+            <p class="time-coord">Chrono // 2013.06.04</p>
+            <h2>Kingmaker</h2>
+            <p class="time-album">Super Collider · fourteenth album</p>
+            <p class="time-desc">
+              <em>Super Collider</em> was a divisive record, but “Kingmaker” was a straight shot of
+              vintage thrash: a galloping riff, a gang vocal, and no apologies.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Kingmaker" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-2016" data-year="2016" data-index="16">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2016</span>
+              <span class="time-tag">The Grammy</span>
+            </div>
+            <p class="time-coord">Chrono // 2016.01.22</p>
+            <h2>Dystopia</h2>
+            <p class="time-album">Dystopia · fifteenth album</p>
+            <p class="time-desc">
+              Kiko Loureiro and Chris Adler joined for a late-career high. The title track's
+              paranoid, melodic thrash won Megadeth their first Grammy in 2017 — after twelve
+              nominations.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/Dystopia_(song)" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-left" id="stop-2022" data-year="2022" data-index="17">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2022</span>
+              <span class="time-tag">The resurrection</span>
+            </div>
+            <p class="time-coord">Chrono // 2022.09.02</p>
+            <h2>We'll Be Back</h2>
+            <p class="time-album">The Sick, the Dying... and the Dead! · sixteenth album</p>
+            <p class="time-desc">
+              <em>The Sick, the Dying... and the Dead!</em> arrived after a pandemic and another
+              lineup change. “We'll Be Back” is a defiant, blast-furnace opener that promised the
+              band wasn't finished yet.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">Signal locked</span>
+              <a href="https://en.wikipedia.org/wiki/We%27ll_Be_Back" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+
+        <article class="time-entry is-right" id="stop-2026" data-year="2026" data-index="18">
+          <div class="time-card">
+            <div class="time-card__head">
+              <span class="time-year">2026</span>
+              <span class="time-tag">The last note</span>
+            </div>
+            <p class="time-coord">Chrono // 2026.01.23</p>
+            <h2>The Last Note</h2>
+            <p class="time-album">Megadeth · seventeenth and final album</p>
+            <p class="time-desc">
+              The closing track of Megadeth's final album, and the last word in the catalogue.
+              After 43 years, their first No. 1 record ends with a song called “The Last Note” — a
+              title that writes its own ending. The farewell tour carries the story through 2026.
+            </p>
+            <div class="time-foot">
+              <span class="time-signal">End of transmission</span>
+              <a href="https://en.wikipedia.org/wiki/Megadeth_(album)" target="_blank" rel="noopener noreferrer">Read the record ↗</a>
+            </div>
+          </div>
+          <div class="time-node" aria-hidden="true"><span></span></div>
+        </article>
+      </div>
+    </div>
+
+    <section class="chrono-outro" aria-labelledby="outro-title">
+      <p class="chrono-kicker"><span class="chrono-pulse" aria-hidden="true"></span> End of transmission</p>
+      <h2 id="outro-title">Every note leaves a trace.</h2>
+      <p>
+        Eighteen songs, seventeen albums, one stubborn vision. The machine stops here — but the
+        catalogue keeps travelling.
+      </p>
+      <div class="chrono-actions">
+        <a class="btn btn-primary" href="landing.html#videos">Watch the videos</a>
+        <a class="btn btn-outline" href="landing.html">Return to base</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="chrono-hud" aria-hidden="true">
+    <span class="hud-label">Temporal position</span>
+    <span class="hud-year" data-hud-year>1983</span>
+    <span class="hud-index" data-hud-index>Stop 01 / 18</span>
+    <div class="hud-dots" data-hud-dots></div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="landing.html">
+          <span class="brand-mark">M</span>
+          <span class="brand-text">Megadeth</span>
+        </a>
+        <p>
+          An unofficial fan-made tribute page. Not affiliated with Megadeth, its members, or its
+          labels. Song history compiled from public discography and album sources.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sources</h4>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Megadeth_discography" target="_blank" rel="noopener noreferrer">Megadeth discography</a> — studio albums, singles, release dates</li>
+          <li><a href="https://en.wikipedia.org/wiki/Megadeth" target="_blank" rel="noopener noreferrer">Megadeth band history</a> — formation and lineup timeline</li>
+          <li><a href="https://en.wikipedia.org/wiki/Megadeth_(album)" target="_blank" rel="noopener noreferrer">Megadeth (2026 album)</a> — final album tracklist</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="landing.html">Landing page</a></li>
+          <li><a href="landing.html#videos">Classic videos</a></li>
+          <li><a href="landing.html#gallery">Live gallery</a></li>
+          <li><a href="landing.html#story">Band story</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 · Unofficial tribute project</span>
+      <span>Temporal archive // 1983 — 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
