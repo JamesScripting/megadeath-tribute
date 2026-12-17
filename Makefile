@@ -1,8 +1,8 @@
 # Dev convenience commands; the site itself has no build step.
 # `make media` requires curl (photos) and ffmpeg (poster frames). Sources: MEDIA_CREDITS.md.
 
-.DEFAULT_GOAL := media
-.PHONY: media start
+.DEFAULT_GOAL := help
+.PHONY: help media start
 .DELETE_ON_ERROR:
 
 MEDIA := media
@@ -10,10 +10,13 @@ APP_URL := http://127.0.0.1:8080
 CURL := curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 15 --user-agent 'megadeth-tribute-media-fetch/1.0 (local development)'
 FFMPEG := ffmpeg -hide_banner -loglevel error
 
-media: $(MEDIA)/photo-1.jpg $(MEDIA)/photo-2.jpg $(MEDIA)/photo-3.jpg $(MEDIA)/photo-4.jpg $(MEDIA)/photo-5.jpg $(MEDIA)/video-1.jpg $(MEDIA)/video-2.jpg $(MEDIA)/video-3.jpg $(MEDIA)/video-4.jpg
+help: ## Show available commands (default)
+	@echo "Available commands:"
+	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-6s %s\n", $$1, $$2}'
 
-# Start the containerized server and show where to open it.
-start:
+media: $(MEDIA)/photo-1.jpg $(MEDIA)/photo-2.jpg $(MEDIA)/photo-3.jpg $(MEDIA)/photo-4.jpg $(MEDIA)/photo-5.jpg $(MEDIA)/video-1.jpg $(MEDIA)/video-2.jpg $(MEDIA)/video-3.jpg $(MEDIA)/video-4.jpg ## Download media assets (requires curl and ffmpeg)
+
+start: ## Build and start the container, then show the URL
 	docker compose up --build -d
 	@curl --fail --silent --show-error --output /dev/null --retry 15 --retry-delay 1 --retry-all-errors $(APP_URL)/
 	@echo "Megadeth tribute running at $(APP_URL)"
