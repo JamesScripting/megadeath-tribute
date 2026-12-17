@@ -2,7 +2,7 @@
 # `make media` requires curl (photos) and ffmpeg (poster frames). Sources: MEDIA_CREDITS.md.
 
 .DEFAULT_GOAL := help
-.PHONY: help media start
+.PHONY: help media start stop
 .DELETE_ON_ERROR:
 
 MEDIA := media
@@ -20,6 +20,10 @@ start: ## Build and start the container, then show the URL
 	docker compose up --build -d
 	@curl --fail --silent --show-error --output /dev/null --retry 15 --retry-delay 1 --retry-all-errors $(APP_URL)/
 	@echo "Megadeth tribute running at $(APP_URL)"
+
+stop: ## Stop and remove the container
+	docker compose down
+	@echo "Megadeth tribute stopped"
 
 # Wikimedia Commons photos (1920px, except the wider OST Fest photo at 1600px).
 $(MEDIA)/photo-1.jpg:
