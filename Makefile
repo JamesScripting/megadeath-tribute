@@ -1,15 +1,22 @@
-# Restore the local media assets. This is a dev convenience only; the site has no build step.
-# Requires curl (photos) and ffmpeg (poster frames). Sources: MEDIA_CREDITS.md.
+# Dev convenience commands; the site itself has no build step.
+# `make media` requires curl (photos) and ffmpeg (poster frames). Sources: MEDIA_CREDITS.md.
 
 .DEFAULT_GOAL := media
-.PHONY: media
+.PHONY: media start
 .DELETE_ON_ERROR:
 
 MEDIA := media
+APP_URL := http://127.0.0.1:8080
 CURL := curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 15 --user-agent 'megadeth-tribute-media-fetch/1.0 (local development)'
 FFMPEG := ffmpeg -hide_banner -loglevel error
 
 media: $(MEDIA)/photo-1.jpg $(MEDIA)/photo-2.jpg $(MEDIA)/photo-3.jpg $(MEDIA)/photo-4.jpg $(MEDIA)/photo-5.jpg $(MEDIA)/video-1.jpg $(MEDIA)/video-2.jpg $(MEDIA)/video-3.jpg $(MEDIA)/video-4.jpg
+
+# Start the containerized server and show where to open it.
+start:
+	docker compose up --build -d
+	@curl --fail --silent --show-error --output /dev/null --retry 15 --retry-delay 1 --retry-all-errors $(APP_URL)/
+	@echo "Megadeth tribute running at $(APP_URL)"
 
 # Wikimedia Commons photos (1920px, except the wider OST Fest photo at 1600px).
 $(MEDIA)/photo-1.jpg:
