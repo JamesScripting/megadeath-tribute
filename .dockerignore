@@ -1,0 +1,9 @@
+.git
+.opencode
+.ff-*
+*.log
+media/
+compose.yaml
+Dockerfile
+.dockerignore
+*.md
