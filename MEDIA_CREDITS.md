@@ -1,5 +1,8 @@
 # Media credits
 
+The `media/` directory is intentionally untracked. Run `make media` to download the photos and
+regenerate the poster frames locally. Requires `curl` and `ffmpeg`.
+
 ## Photos
 
 All photos were downloaded from Wikimedia Commons and resized for web use. Display effects
@@ -56,7 +59,7 @@ Megadeth and their respective rights holders.
    - Stream: `-Cu4z06-yCs.mp4`
    - Poster: `video-4.jpg`
 
-Poster frames (`video-1.jpg` … `video-4.jpg`) were captured from the streamed videos and are used
-only for the player and thumbnail tiles.
+Poster frames (`video-1.jpg` … `video-4.jpg`) are captured from the streamed videos at fixed
+timestamps by `make media` and are used only for the player and thumbnail tiles.
 
 This is an unofficial, fan-made tribute project and is not affiliated with Megadeth.

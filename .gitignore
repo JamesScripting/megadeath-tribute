@@ -1,3 +1,6 @@
+# Downloaded media — restore with `make media` (see MEDIA_CREDITS.md)
+media/
+
 # Local test / browser profile artifacts
 .ff-*
 *.log
